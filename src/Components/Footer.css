@@ -1,0 +1,29 @@
+* {
+  margin: 0px;
+  padding: 0px;
+}
+
+#footer {
+  display: flex;
+  justify-content: space-evenly;
+  background-color: #f2de98;
+  padding: 20px 10px 20px 10px;
+  font-size: 16px;
+  border-radius: 12px 12px 0 0;
+  font-weight: 500;
+  align-items: flex-start;
+  box-shadow: 0 -15px 60px rgba(0, 0, 0, 0.742);
+}
+
+h4 {
+  padding: 10px;
+  color: #382f14;
+  font-weight: 600;
+}
+
+.footerList > li {
+  list-style: none;
+  text-decoration: underline;
+  padding-left: 16px;
+  margin-top: 10px;
+}
