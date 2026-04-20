@@ -1,0 +1,240 @@
+* {
+  box-sizing: border-box;
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
+/* WRAPPER */
+.teacher-hero-wrapper {
+  width: 100%;
+  padding: 25px;
+  display: flex;
+  justify-content: center;
+}
+
+/* CARD */
+.teacher-hero-card {
+  position: relative;
+  width: 95%;
+  max-width: 1050px;
+
+  display: flex;
+  border-radius: 30px;
+  overflow: hidden;
+
+  background: var(--bg-card);
+  box-shadow: 0 10px 30px var(--shadow);
+}
+
+/* LEFT */
+.teacher-left {
+  flex: 1;
+  padding: 20px;
+
+  background: var(--bg-card);
+
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  transition: all 0.3s ease;
+
+  /* 🔥 CLEAN CURVE */
+  border-bottom-right-radius: 70px;
+}
+
+.teacher-left.expanded {
+  flex: 1.15;
+}
+
+/* RIGHT */
+.teacher-right {
+  flex: 1.2;
+  background: var(--bg-soft);
+
+  padding: 22px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+
+  position: relative;
+  overflow: hidden;
+
+  border-radius: 30px;
+}
+
+/* ✨ SUBTLE GLARE (FIXED + SOFTER) */
+.teacher-right::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -80%;
+  width: 40%;
+  height: 100%;
+
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+
+  transform: skewX(-20deg);
+  animation: teacherShine 7s infinite;
+}
+
+@keyframes teacherShine {
+  0% {
+    left: -80%;
+  }
+  100% {
+    left: 140%;
+  }
+}
+
+/* AVATAR */
+.teacher-main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.teacher-avatar {
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+}
+
+.teacher-text h2 {
+  font-size: 18px;
+  color: var(--accent);
+}
+
+.teacher-text p {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* STATUS */
+.teacher-status {
+  display: flex;
+  gap: 14px;
+  font-size: 11px;
+  color: var(--text-muted);
+  flex-wrap: wrap;
+}
+
+/* TOGGLE */
+.toggle-btn {
+  background: var(--accent);
+  color: var(--bg-card);
+
+  border: none;
+  border-radius: 20px;
+
+  padding: 6px 12px;
+  font-size: 11px;
+  font-weight: 600;
+
+  cursor: pointer;
+  width: fit-content;
+
+  transition: all 0.2s ease;
+}
+
+.toggle-btn:hover {
+  transform: scale(1.05);
+}
+
+/* EXTRA */
+.teacher-extra {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+
+  font-size: 12px;
+  color: var(--text-muted);
+
+  transition: all 0.3s ease;
+}
+
+.teacher-extra.show {
+  max-height: 140px;
+  opacity: 1;
+}
+
+/* RIGHT TEXT */
+.hero-heading h3 {
+  font-size: 20px;
+  color: var(--accent);
+}
+
+.hero-heading span {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* BUTTON GRID */
+.action-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  max-width: 300px;
+}
+
+/* BUTTON */
+.action-grid button {
+  padding: 7px 14px;
+  border-radius: 20px;
+  border: none;
+
+  background: var(--bg-elevated);
+  color: var(--accent);
+
+  font-weight: 600;
+  font-size: 12px;
+
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* HOVER */
+.action-grid button:hover {
+  background: var(--accent);
+  color: var(--bg-card);
+  transform: scale(1.05);
+}
+
+/* PRIMARY */
+.primary {
+  background: var(--accent) !important;
+  color: var(--bg-card) !important;
+}
+
+/* SECONDARY */
+.secondary {
+  background: var(--bg-elevated) !important;
+}
+
+/* REMOVE OLD GLARE DIV (we replaced it with ::after) */
+.glare {
+  display: none;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .teacher-hero-card {
+    flex-direction: column;
+  }
+
+  .teacher-left {
+    border-radius: 25px;
+    align-items: center;
+    text-align: center;
+  }
+
+  .teacher-right {
+    border-radius: 25px;
+  }
+}

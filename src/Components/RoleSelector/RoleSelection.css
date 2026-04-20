@@ -1,0 +1,215 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ================= WRAPPER ================= */
+#roleSelector {
+  min-height: calc(100vh - 80px);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 40px;
+  padding: 40px 20px;
+
+  background: linear-gradient(135deg, var(--bg-main), var(--bg-main-soft));
+
+  position: relative;
+  overflow: hidden;
+}
+
+/* subtle glow */
+#roleSelector::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: radial-gradient(
+    circle at 20% 20%,
+    rgba(255, 255, 255, 0.06),
+    transparent 40%
+  );
+
+  pointer-events: none;
+}
+
+/* ================= TITLE ================= */
+#roleText {
+  text-align: center;
+  z-index: 2;
+}
+
+#roleText h1 {
+  font-size: 32px;
+  color: var(--text-contrast);
+  letter-spacing: 1px;
+}
+
+#roleText p {
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  opacity: 0.8;
+}
+
+/* ================= ROLE GROUP ================= */
+.role-group {
+  display: flex;
+  gap: 30px;
+  flex-wrap: wrap;
+  justify-content: center;
+  z-index: 2;
+}
+
+/* ================= ROLE CARD ================= */
+.role-card {
+  width: 280px;
+  height: 160px;
+
+  border-radius: 26px;
+  padding: 20px;
+
+  text-decoration: none;
+  color: var(--accent);
+
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  background: linear-gradient(145deg, var(--bg-card), var(--bg-soft));
+
+  box-shadow:
+    0 10px 25px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+
+  transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+
+  position: relative;
+  overflow: hidden;
+}
+
+/* glow overlay */
+.role-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: radial-gradient(
+    circle at top right,
+    rgba(255, 255, 255, 0.15),
+    transparent 50%
+  );
+
+  opacity: 0;
+  transition: 0.35s ease;
+}
+
+/* hover */
+.role-card:hover {
+  transform: translateY(-10px) scale(1.04);
+
+  box-shadow:
+    0 22px 45px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.role-card:hover::after {
+  opacity: 1;
+}
+
+/* click feedback */
+.role-card:active {
+  transform: scale(0.97);
+}
+
+/* ================= ICON ================= */
+.role-icon {
+  font-size: 28px;
+  color: var(--accent);
+  opacity: 0.85;
+
+  transition: all 0.3s ease;
+}
+
+/* icon animation */
+.role-card:hover .role-icon {
+  transform: scale(1.15) rotate(-4deg);
+  opacity: 1;
+}
+
+/* ================= CONTENT ================= */
+.role-content h2 {
+  font-size: 22px;
+  margin-bottom: 6px;
+}
+
+.role-content p {
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+/* ================= ROLE COLORS ================= */
+.student {
+  border-left: 6px solid var(--accent);
+}
+
+.teacher {
+  border-left: 6px solid var(--accent-soft);
+}
+
+/* ================= ADMIN ================= */
+.admin-access {
+  margin-top: 10px;
+  z-index: 2;
+}
+
+.admin-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  padding: 6px 14px;
+
+  border-radius: 20px;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  background: var(--bg-card);
+  color: var(--accent);
+
+  border: 1px solid var(--border);
+
+  opacity: 0.9;
+
+  transition: all 0.25s ease;
+}
+
+/* hover */
+.admin-link:hover {
+  opacity: 1;
+  transform: translateY(-2px) scale(1.05);
+
+  background: var(--accent-soft);
+}
+
+/* icon */
+.admin-link svg {
+  font-size: 12px;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 700px) {
+  .role-card {
+    width: 90%;
+    height: 140px;
+  }
+
+  #roleText h1 {
+    font-size: 26px;
+  }
+}

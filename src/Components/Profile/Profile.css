@@ -1,0 +1,376 @@
+/* ========================= */
+/* 🌍 WRAPPER */
+/* ========================= */
+
+.profile-wrapper {
+  min-height: calc(100vh - 80px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px;
+
+  background: linear-gradient(135deg, var(--bg-main), var(--bg-main-soft));
+}
+
+/* ========================= */
+/* 🧾 CARD */
+/* ========================= */
+
+.profile-card {
+  width: 420px;
+  background: var(--bg-card);
+  border-radius: 30px;
+  padding: 20px;
+
+  box-shadow:
+    0 15px 40px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.profile-card:hover {
+  transform: translateY(-6px) scale(1.01);
+}
+
+/* ========================= */
+/* 👤 HEADER */
+/* ========================= */
+
+.profile-header {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+/* PROFILE PIC */
+
+.profile-pic {
+  position: relative;
+}
+
+.profile-pic img {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  object-fit: cover;
+
+  border: 3px solid var(--accent);
+
+  transition: transform 0.25s ease;
+}
+
+.profile-pic img:hover {
+  transform: scale(1.05);
+}
+
+/* EDIT ICON */
+
+.edit-pic {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+
+  border: none;
+  border-radius: 50%;
+  padding: 6px;
+
+  cursor: pointer;
+  background: var(--accent);
+  color: var(--bg-card);
+
+  transition: transform 0.2s ease;
+}
+
+.edit-pic:hover {
+  transform: scale(1.1);
+}
+
+/* ========================= */
+/* 🧠 INFO */
+/* ========================= */
+
+.profile-info h2 {
+  font-size: 18px;
+  color: var(--accent);
+
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.profile-info p {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+/* 🔥 VERIFIED BADGE (PREMIUM LOOK) */
+
+.verified-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 20px;
+  height: 20px;
+
+  border-radius: 50%;
+
+  background: linear-gradient(145deg, var(--accent), var(--accent-soft));
+
+  color: var(--bg-card);
+  font-size: 12px;
+  font-weight: bold;
+
+  box-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.3),
+    inset 0 1px 2px rgba(255, 255, 255, 0.4);
+
+  animation: pop 0.3s ease;
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* VERIFY BUTTON */
+
+.verify-btn {
+  margin-top: 6px;
+  padding: 5px 10px;
+  border-radius: 12px;
+  border: none;
+
+  font-size: 11px;
+  cursor: pointer;
+
+  background: var(--accent-soft);
+  color: var(--accent);
+
+  transition: all 0.2s ease;
+}
+
+.verify-btn:hover {
+  transform: scale(1.05);
+}
+
+/* ========================= */
+/* ⚠️ WARNING */
+/* ========================= */
+
+.warning-box {
+  margin-bottom: 12px;
+  padding: 10px 12px;
+
+  border-radius: 12px;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  background: rgba(255, 193, 7, 0.15);
+  color: #8a6d00;
+
+  border: 1px solid rgba(255, 193, 7, 0.4);
+
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ========================= */
+/* 📋 BODY */
+/* ========================= */
+
+.profile-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* FIELD */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  position: relative;
+  cursor: pointer;
+}
+
+.field label {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+/* INPUTS */
+
+.field input,
+.field textarea {
+  border-radius: 18px;
+  border: 2px solid rgba(56, 47, 20, 0.2);
+
+  padding: 10px 12px;
+
+  background: var(--input-bg);
+  color: var(--text-main);
+
+  outline: none;
+
+  transition:
+    all 0.25s ease,
+    transform 0.15s ease;
+}
+
+.field textarea {
+  resize: none;
+  height: 70px;
+}
+
+/* FOCUS EFFECT */
+
+.field input:focus,
+.field textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(56, 47, 20, 0.15);
+
+  transform: scale(1.02);
+}
+
+/* LOCK TEXT */
+
+.locked {
+  position: absolute;
+  right: 10px;
+  top: 32px;
+
+  font-size: 10px;
+  opacity: 0.6;
+}
+
+/* ========================= */
+/* 🔘 ACTIONS */
+/* ========================= */
+
+.profile-actions {
+  margin-top: 18px;
+  display: flex;
+  gap: 10px;
+}
+
+.profile-actions button {
+  flex: 1;
+  padding: 10px;
+
+  border-radius: 22px;
+  border: none;
+
+  font-weight: 600;
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+/* PRIMARY */
+
+.primary {
+  background: var(--accent);
+  color: var(--bg-card);
+}
+
+.primary:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.3);
+}
+
+/* SECONDARY */
+
+.secondary {
+  background: var(--bg-soft);
+  color: var(--accent);
+}
+
+.secondary:hover {
+  transform: scale(1.03);
+}
+
+/* ========================= */
+/* 🔥 MODAL */
+/* ========================= */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+
+  background: rgba(0, 0, 0, 0.4);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  z-index: 1000;
+
+  animation: fadeIn 0.3s ease;
+}
+
+.modal {
+  background: var(--bg-card);
+  padding: 20px;
+
+  border-radius: 20px;
+  width: 300px;
+
+  text-align: center;
+
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+
+  animation: pop 0.25s ease;
+}
+
+.modal h3 {
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+
+.modal p {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+}
+
+.modal button {
+  padding: 8px 16px;
+
+  border-radius: 18px;
+  border: none;
+
+  background: var(--accent);
+  color: var(--bg-card);
+
+  cursor: pointer;
+
+  transition: 0.2s ease;
+}
+
+.modal button:hover {
+  transform: scale(1.05);
+}

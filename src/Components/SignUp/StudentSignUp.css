@@ -1,0 +1,147 @@
+.notes-container {
+  display: flex;
+  justify-content: center;
+  padding: 30px;
+}
+
+.notes-card {
+  width: 500px;
+  background: var(--bg-card);
+  border-radius: 28px;
+  padding: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.notes-title {
+  text-align: center;
+  margin-bottom: 15px;
+  color: var(--accent);
+}
+
+/* DROP ZONE */
+.drop-zone {
+  border: 2px dashed var(--border);
+  border-radius: 20px;
+  padding: 25px;
+  text-align: center;
+  background: var(--bg-soft);
+  transition: 0.3s;
+}
+
+.drop-zone:hover {
+  border-color: var(--accent);
+  transform: scale(1.02);
+}
+
+.upload-btn {
+  display: inline-block;
+  margin: 8px;
+  padding: 8px 14px;
+  border-radius: 20px;
+  background: var(--accent);
+  color: var(--bg-card);
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.upload-btn.secondary {
+  background: var(--accent-soft);
+  color: var(--text-main);
+}
+
+.upload-btn:hover {
+  transform: scale(1.05);
+}
+
+/* FILE LIST */
+.file-list {
+  margin-top: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.file-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--bg-soft);
+  padding: 10px;
+  border-radius: 14px;
+  transition: 0.2s;
+}
+
+.file-card:hover {
+  transform: translateY(-2px);
+}
+
+.file-info input {
+  border: none;
+  background: transparent;
+  font-weight: 600;
+  width: 180px;
+}
+
+.tags {
+  margin-top: 4px;
+}
+
+.tags span {
+  font-size: 10px;
+  margin-right: 5px;
+  background: var(--accent-soft);
+  padding: 2px 6px;
+  border-radius: 8px;
+}
+
+.remove-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+/* META */
+.meta-section {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.meta-section select {
+  flex: 1;
+  padding: 8px;
+  border-radius: 15px;
+  border: none;
+}
+
+/* SCHEDULE */
+.schedule-toggle {
+  margin-top: 12px;
+}
+
+.schedule-input {
+  margin-top: 8px;
+  width: 100%;
+  padding: 8px;
+  border-radius: 15px;
+  border: none;
+}
+
+/* SUBMIT */
+.submit-btn {
+  margin-top: 15px;
+  width: 100%;
+  padding: 10px;
+  border-radius: 20px;
+  border: none;
+  background: var(--accent);
+  color: var(--bg-card);
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.submit-btn:hover {
+  transform: scale(1.05);
+}

@@ -1,5 +1,5 @@
 import React from "react";
-import StudentLogin from "../Components/StudentLogin";
+import StudentLogin from "../Components/SignIn/StudentLogin";
 
 const Login = () => {
   return <StudentLogin />;

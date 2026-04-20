@@ -1,0 +1,85 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ========================= */
+/* 🎨 THEME VARIABLES */
+/* ========================= */
+
+:root {
+  /* 🌟 DEFAULT = YOUR ORIGINAL DESIGN */
+
+  --bg-main: #382f14; /* page background */
+  --bg-card: #f2de98; /* cards */
+  --bg-soft: #fff8e1; /* inner panels */
+
+  --text-main: #382f14; /* main text */
+  --text-secondary: #7a6000;
+  --text-contrast: #f2de98;
+
+  --accent: #382f14; /* buttons / highlights */
+  --accent-soft: #e8d48a;
+
+  --border: #444;
+
+  /* ✨ OPTIONAL (fixes weird dark inputs) */
+  --input-bg: #f6f2e4;
+}
+
+/* 🌞 LIGHT */
+[data-theme="light"] {
+  --bg-main: #fffdf4;
+  --bg-card: #f2de98;
+  --bg-soft: #d8c26c;
+
+  --text-main: #2d2a1f;
+  --text-light: #6b5c2e;
+  --text-contrast: #2d2a1f;
+
+  --accent: #8a6d00;
+  --accent-soft: #f3e2a9;
+
+  --border: #bbb;
+
+  --input-bg: #ffffff;
+}
+
+/* 🌙 DARK */
+[data-theme="dark"] {
+  --bg-main: #1e1a0f;
+  --bg-card: #baac76;
+  --bg-soft: #332c1a;
+
+  --text-main: #332c1a;
+  --text-light: #cbb873;
+
+  --accent: #f2de98;
+  --accent-soft: #4a3d18;
+
+  --border: #666;
+
+  --input-bg: #3a321c;
+}
+
+/* GLOBAL */
+body {
+  color: var(--text-main);
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  transition: all 0.3s ease;
+}
+
+::selection {
+  color: var(--bg-card);
+  background: var(--accent);
+}
+
+/* 🔥 GLOBAL INPUT FIX (FINAL OVERRIDE) */
+input,
+textarea,
+select {
+  background-color: var(--input-bg) !important;
+  color: var(--text-main) !important;
+  border: 2px solid var(--border) !important;
+}

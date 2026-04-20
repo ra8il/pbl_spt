@@ -1,0 +1,119 @@
+/* WRAPPER */
+.leaderboard-wrapper {
+  padding: 30px;
+  display: flex;
+  justify-content: center;
+
+  background: linear-gradient(135deg, var(--bg-main), var(--bg-main-soft));
+}
+
+/* CARD */
+.leaderboard-card {
+  width: 520px;
+  background: var(--bg-card);
+  border-radius: 26px;
+  padding: 20px;
+
+  box-shadow:
+    0 15px 35px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.leaderboard-card h2 {
+  text-align: center;
+  margin-bottom: 16px;
+  color: var(--accent);
+}
+
+/* LIST */
+.leaderboard-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ITEM */
+.leaderboard-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 12px 14px;
+  border-radius: 18px;
+
+  background: var(--bg-soft);
+  color: var(--accent);
+
+  transition: all 0.25s ease;
+}
+
+/* hover */
+.leaderboard-item:hover {
+  transform: translateY(-3px) scale(1.01);
+  background: var(--bg-card);
+}
+
+/* RANK */
+.rank {
+  width: 50px;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* INFO */
+.student-info {
+  flex: 1;
+  margin-left: 10px;
+}
+
+.student-info h3 {
+  font-size: 14px;
+}
+
+.student-info p {
+  font-size: 11px;
+  opacity: 0.7;
+}
+
+/* SCORE */
+.score {
+  font-weight: 700;
+  font-size: 14px;
+}
+
+/* ================= TOP 3 SPECIAL ================= */
+
+/* DIAMOND */
+.diamond {
+  background: linear-gradient(135deg, #ccefff, #99e0ff);
+  color: #003344;
+  box-shadow: 0 0 15px rgba(0, 200, 255, 0.4);
+}
+
+/* GOLD */
+.gold {
+  background: linear-gradient(135deg, #ffe7a0, #ffd54f);
+  color: #4a3b00;
+}
+
+/* SILVER */
+.silver {
+  background: linear-gradient(135deg, #e0e0e0, #bdbdbd);
+  color: #333;
+}
+
+/* ANIMATION ENTRY */
+.leaderboard-item {
+  animation: fadeSlide 0.4s ease;
+}
+
+@keyframes fadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

@@ -1,0 +1,128 @@
+.pomodoro-wrapper {
+  display: flex;
+  justify-content: center;
+  padding: 40px;
+}
+
+.pomodoro-card {
+  width: 380px;
+  background: var(--bg-card);
+  padding: 25px;
+  border-radius: 28px;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* MODE SWITCH */
+.mode-switch {
+  display: flex;
+  gap: 8px;
+}
+
+.mode-switch button {
+  flex: 1;
+  padding: 6px;
+  border-radius: 20px;
+  border: none;
+  background: var(--accent-soft);
+  cursor: pointer;
+}
+
+.mode-switch button:hover {
+  background: var(--accent);
+  color: var(--bg-card);
+}
+
+/* TIMER */
+.timer-circle {
+  width: 220px;
+  height: 220px;
+  position: relative;
+  margin: 25px auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  cursor: pointer;
+}
+
+/* PIE */
+.pie {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  transition: background 0.1s linear;
+}
+
+/* INNER */
+.inner-circle {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  background: var(--bg-card);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  z-index: 2;
+
+  box-shadow:
+    inset 0 3px 8px rgba(0, 0, 0, 0.15),
+    0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.inner-circle span {
+  font-size: 28px;
+  font-weight: 700;
+}
+
+/* CONTROLS */
+.controls {
+  display: flex;
+  gap: 10px;
+}
+
+.controls button {
+  flex: 1;
+  padding: 10px;
+  border-radius: 20px;
+  border: none;
+  background: var(--accent);
+  color: var(--bg-card);
+  cursor: pointer;
+}
+
+.controls button:hover {
+  transform: scale(1.05);
+}
+
+/* SETTINGS */
+.settings {
+  display: flex;
+  gap: 6px;
+  margin-top: 15px;
+}
+
+.settings input {
+  width: 100%;
+  padding: 6px;
+  border-radius: 12px;
+  border: none;
+}
+
+/* CALENDAR */
+.calendar {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 5px;
+}
+
+.day {
+  width: 100%;
+  padding-top: 100%;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.1);
+}

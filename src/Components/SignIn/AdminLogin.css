@@ -1,0 +1,92 @@
+/* ================= BASE ================= */
+.admin-card {
+  width: 360px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* subtle glow */
+.admin-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at top right,
+    rgba(255, 255, 255, 0.08),
+    transparent 50%
+  );
+  pointer-events: none;
+}
+
+/* ================= INPUT ================= */
+input {
+  background: var(--input-bg) !important;
+  color: var(--text-main);
+}
+
+/* ================= 2FA TOGGLE ================= */
+.toggle-2fa {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 12px 0;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+/* SWITCH */
+.switch {
+  width: 42px;
+  height: 22px;
+  background: var(--bg-main);
+  border-radius: 20px;
+  position: relative;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+/* KNOB */
+.knob {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  background: var(--accent);
+  border-radius: 50%;
+  top: 2px;
+  left: 2px;
+  transition: all 0.3s ease;
+}
+
+/* ACTIVE */
+.switch.active {
+  background: var(--accent-soft);
+}
+
+.switch.active .knob {
+  transform: translateX(20px);
+}
+
+/* ================= ADMIN BUTTON ================= */
+.admin-btn {
+  background: linear-gradient(135deg, var(--accent), var(--accent-soft));
+}
+
+.admin-btn:hover {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+/* ================= OPTIONS ================= */
+.options-row {
+  margin-top: 10px;
+}
+
+/* ================= SECURITY FEEL ================= */
+.signup-header {
+  letter-spacing: 1px;
+}
+
+/* subtle focus glow */
+input:focus {
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
